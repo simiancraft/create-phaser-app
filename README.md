@@ -20,7 +20,7 @@ This project can be used right now as a boilerplate, even without the eventual s
 
 --
 
--   Webpack 4
+-   Webpack 5
 -   babel 7 +
 -   Es6 support
 -   Prettier Style

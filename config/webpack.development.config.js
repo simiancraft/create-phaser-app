@@ -36,11 +36,12 @@ module.exports = (env, options) => {
       host: '0.0.0.0'
     },
     mode: 'development',
-    devtool: 'cheap-eval-source-map',
+    devtool: 'eval-cheap-source-map',
     output: {
       path: dist,
       filename: '[name].bundle.js',
       chunkFilename: '[name].bundle.js',
+      assetModuleFilename: '[contenthash][ext]',
       publicPath: '/'
     },
     optimization: {
@@ -61,12 +62,12 @@ module.exports = (env, options) => {
         {
           test: /\.(png|jpg|gif|ico|svg|pvr|pkm|static|mp3|webm)$/,
           exclude: [nodeModules],
-          use: ['file-loader']
+          type: 'asset/resource'
         },
         {
           test: [/\.vert$/, /\.frag$/],
           exclude: [nodeModules],
-          use: 'raw-loader'
+          type: 'asset/source'
         },
 
         {
@@ -78,9 +79,12 @@ module.exports = (env, options) => {
             {
               loader: 'css-loader',
               options: {
-                modules: true,
+                modules: {
+                  mode: 'local',
+                  namedExport: false,
+                  exportLocalsConvention: 'dashes'
+                },
                 importLoaders: 1,
-                localsConvention: 'dashes',
                 sourceMap: true
               }
             }
@@ -88,10 +92,12 @@ module.exports = (env, options) => {
         }
       ]
     },
-    node: {
-      fs: 'empty',
-      net: 'empty',
-      tls: 'empty'
+    resolve: {
+      fallback: {
+        fs: false,
+        net: false,
+        tls: false
+      }
     }
   };
 };
