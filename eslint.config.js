@@ -1,3 +1,4 @@
+const babelParser = require('@babel/eslint-parser');
 const globals = require('globals');
 const importPlugin = require('eslint-plugin-import');
 const prettierPlugin = require('eslint-plugin-prettier');
@@ -14,6 +15,8 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
+      // Babel's parser, so lint accepts what the Babel config compiles (decorators, class properties).
+      parser: babelParser,
       parserOptions: {
         ecmaFeatures: {
           jsx: true
