@@ -2,7 +2,7 @@ window.WebFontConfig = {
   google: { families: ['Press Start 2P', 'Rajdhani'] }
 };
 
-(function() {
+(function () {
   var wf = document.createElement('script');
   wf.src =
     ('https:' == document.location.protocol ? 'https' : 'http') +
