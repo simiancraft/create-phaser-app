@@ -8,7 +8,7 @@
         "start": "webpack serve --mode development --env development",
         "build": "webpack --mode production --env production",
         "deploy": "bun run build --env ghpages && bun run gh-pages && rm -rf ./gh-pages",
-        "lint": "eslint ./src/**/**.js",
+        "lint": "eslint \"src/**/*.js\"",
         "complexity-report": "./node_modules/.bin/es6-plato -r -d ./report src",
         "get-git": "(which git)",
         "gh-pages": "gh-pages --dist gh-pages",
