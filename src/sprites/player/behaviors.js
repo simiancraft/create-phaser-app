@@ -45,26 +45,26 @@ class Directions extends machina.Fsm {
       initialState: startDirection || 'left',
       states: {
         left: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('turn', { direction: 'left' });
             this.emit('booster', boosterOpts.left);
             this.emit('footbooster', footBoosterOpts.left);
           }
         },
         right: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('turn', { direction: 'right' });
             this.emit('booster', boosterOpts.right);
             this.emit('footbooster', footBoosterOpts.right);
           }
         },
         left2right: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('turn', { direction: 'left2right' });
           }
         },
         right2left: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('turn', { direction: 'right2left' });
           }
         }
@@ -83,27 +83,27 @@ class Aims extends machina.Fsm {
       initialState: 'fwd',
       states: {
         up: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('changeaim', { aim: 'up' });
           }
         },
         upfwd: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('changeaim', { aim: 'upfwd' });
           }
         },
         fwd: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('changeaim', { aim: 'fwd' });
           }
         },
         dwnfwd: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('changeaim', { aim: 'dwnfwd' });
           }
         },
         dwn: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.handle('changeaim', { aim: 'dwn' });
           }
         }
@@ -188,47 +188,47 @@ export default class Behaviors extends machina.Fsm {
       states: {
         idling: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             entity.setVelocityX(0);
             stopWalkingSound();
             stopShootingSound();
             as.sequence(`${directions.state}-idle`);
           },
-          _onExit: function() {},
-          walk: function(data) {
+          _onExit: function () {},
+          walk: function (data) {
             this.transition('walking');
           },
-          crouch: function() {
+          crouch: function () {
             this.transition('crouchingDown');
           },
-          jump: function(data) {
+          jump: function (data) {
             this.transition('jumping');
           },
           shootMissiles: 'missilesLaunch',
-          boost: function({ velocities }) {
+          boost: function ({ velocities }) {
             this.transition('sliding');
           },
-          shoot: function(data) {
+          shoot: function (data) {
             //extend to tell WHICH thing is shooting
             this.transition('shooting');
           }
         },
         walking: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-walk`);
             startWalkingSound();
           },
-          _onExit: function() {
+          _onExit: function () {
             stopWalkingSound();
             stopShootingSound();
           },
-          idle: function(data) {
+          idle: function (data) {
             stopWalkingSound();
             stopShootingSound();
             this.transition('idling');
           },
-          walk: function(data) {
+          walk: function (data) {
             const { velocities, direction } = data;
             let speed = velocities.walking;
             if (direction === 'left') {
@@ -238,36 +238,36 @@ export default class Behaviors extends machina.Fsm {
             entity.setVelocityX(speed);
             //console.log('walk called in walking', data);
           },
-          turn: function() {
+          turn: function () {
             stopWalkingSound();
             this.transition('turning');
           },
-          crouch: function() {
+          crouch: function () {
             entity.setVelocityX(0);
             stopWalkingSound();
             this.transition('crouchingDown');
           },
-          jump: function(data) {
+          jump: function (data) {
             stopWalkingSound();
             this.transition('jumping');
           },
-          unland: function() {
+          unland: function () {
             stopWalkingSound();
             this.transition('flying');
           },
           shootMissiles: 'missilesLaunch',
-          boost: function({ velocities }) {
+          boost: function ({ velocities }) {
             stopWalkingSound();
             this.transition('sliding');
           },
-          shoot: function(data) {
+          shoot: function (data) {
             stopWalkingSound();
             this.transition('walkshooting');
           }
         },
         turning: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             const { state } = directions;
             const turnDirection =
               state === 'right' ? 'left2right' : 'right2left';
@@ -281,7 +281,7 @@ export default class Behaviors extends machina.Fsm {
               this.transition('walking');
             });
           },
-          walk: function(data) {
+          walk: function (data) {
             const { velocities, direction } = data;
             let speed = velocities.turning;
             if (direction === 'left') {
@@ -289,11 +289,11 @@ export default class Behaviors extends machina.Fsm {
             }
             entity.setVelocityX(speed);
           },
-          shoot: function() {}
+          shoot: function () {}
         },
         crouchingDown: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-crouch-up2dwn`).then(() => {
               this.transition('crouching');
             });
@@ -301,7 +301,7 @@ export default class Behaviors extends machina.Fsm {
         },
         crouchingUp: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-crouch-dwn2up`).then(() => {
               this.transition('idling');
             });
@@ -309,41 +309,41 @@ export default class Behaviors extends machina.Fsm {
         },
         crouching: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-crouch`);
           },
-          idle: function() {
+          idle: function () {
             this.transition('crouchingUp');
           },
-          walk: function(data) {
+          walk: function (data) {
             if (data.direction !== directions.state) {
               directions.transition(data.direction);
               this.transition('turning');
             }
           },
-          uncrouch: function() {
+          uncrouch: function () {
             this.transition('crouchingUp');
           },
-          jump: function(data) {
+          jump: function (data) {
             this.transition('jumpPrepping');
           }
         },
         jumpPrepping: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-crouchjumpprep`)
               .then(() => as.sequence(`${directions.state}-crouchjump`))
               .then(() => {
                 this.transition('highJumping');
               });
           },
-          jump: function(data) {
+          jump: function (data) {
             const { velocities, onFloor } = data;
           }
         },
         highJumping: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             let _id = sounds.play('Boop');
             sounds.volume(0.6, _id);
             as.sequence(`${directions.state}-aerial`).then(() => {
@@ -352,10 +352,10 @@ export default class Behaviors extends machina.Fsm {
               return this.transition('flying');
             });
           },
-          idle: function() {
+          idle: function () {
             this.transition('idling');
           },
-          jump: function(data) {
+          jump: function (data) {
             const { velocities, onFloor } = data;
             if (onFloor) {
               entity.setVelocityY(-velocities.highjump);
@@ -364,17 +364,17 @@ export default class Behaviors extends machina.Fsm {
         },
         jumping: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             let _id = sounds.play('SmallJump');
             sounds.volume(0.6, _id);
             as.sequence(`${directions.state}-aerial`).then(() =>
               this.transition('flying')
             );
           },
-          idle: function() {
+          idle: function () {
             this.transition('idling');
           },
-          jump: function(data) {
+          jump: function (data) {
             const { velocities, onFloor } = data;
             if (onFloor) {
               entity.setVelocityY(-velocities.jump);
@@ -384,7 +384,7 @@ export default class Behaviors extends machina.Fsm {
         //TODO: make this like a cannonball sort of thing
         launching: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             let { launchHalt, launchPowerX, launchPowerY } = entity.velocities;
 
             if (directions.state === 'left') {
@@ -411,16 +411,16 @@ export default class Behaviors extends machina.Fsm {
         },
         launched: {
           _child: directions,
-          land: function() {
+          land: function () {
             this.transition('launchlanding');
           }
         },
         flying: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-aerial`);
           },
-          land: function(data) {
+          land: function (data) {
             let { velocities, shakes } = entity;
             let speed = velocities.landing;
             let _velX = entity.body.velocity.x;
@@ -448,7 +448,7 @@ export default class Behaviors extends machina.Fsm {
             this.emit('booster', { on: false });
             this.transition('landing');
           },
-          veer: function(data) {
+          veer: function (data) {
             const { velocities, direction } = data;
 
             let speed = velocities.flying;
@@ -458,20 +458,20 @@ export default class Behaviors extends machina.Fsm {
             directions.transition(direction);
             entity.setVelocityX(speed);
           },
-          turn: function(data) {
+          turn: function (data) {
             this.transition('flyTurning');
           },
-          boost: function(data) {
+          boost: function (data) {
             entity.setVelocityY(-data.velocities.aerialBoosting);
             this.emit('booster', { on: true });
           },
-          unboost: function() {
+          unboost: function () {
             this.emit('booster', { on: false });
           }
         },
         flyTurning: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             const { state } = directions;
             const turnDirection =
               state === 'right' ? 'left2right' : 'right2left';
@@ -487,7 +487,7 @@ export default class Behaviors extends machina.Fsm {
         },
         landing: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             let _id = sounds.play('Land');
             sounds.volume(0.7, _id);
             as.sequence(`${directions.state}-crouch-up2dwn`)
@@ -499,7 +499,7 @@ export default class Behaviors extends machina.Fsm {
         },
         launchlanding: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             let { velocities, shakes } = entity;
             let speed = velocities.launchlanding;
             let _velX = entity.body.velocity.x;
@@ -531,7 +531,7 @@ export default class Behaviors extends machina.Fsm {
           }
         },
         missilesLaunch: {
-          _onEnter: function() {
+          _onEnter: function () {
             entity.setVelocityX(0);
             as.sequence(`${directions.state}-firemissile`).then(() =>
               this.transition('idling')
@@ -539,7 +539,7 @@ export default class Behaviors extends machina.Fsm {
           }
         },
         sliding: {
-          _onEnter: function() {
+          _onEnter: function () {
             this.emit('footbooster', { on: true });
             let direction = directions.state;
             let { sliding, slideBursting } = entity.velocities;
@@ -557,23 +557,23 @@ export default class Behaviors extends machina.Fsm {
               this.emit('footbooster', { on: false });
 
               this.timer = setTimeout(
-                function() {
+                function () {
                   this.handle('unboost');
                 }.bind(this),
                 entity.timings.slideDuration
               );
             });
           },
-          unboost: function() {
+          unboost: function () {
             entity.setVelocityX(0);
             this.transition('slidend');
           },
-          jump: function() {
+          jump: function () {
             this.transition('launching');
           }
         },
         slidend: {
-          _onEnter: function() {
+          _onEnter: function () {
             as.sequence(`${directions.state}-slide-slide2stand`).then(() => {
               this.transition('idling');
             });
@@ -581,10 +581,10 @@ export default class Behaviors extends machina.Fsm {
         },
         aiming: {
           _child: directions,
-          turn: function() {
+          turn: function () {
             this.transition('shootturning');
           },
-          shoot: function() {
+          shoot: function () {
             const muzzleSettings = getvulcanMuzzleSettings();
             this.emit('vulcanmuzzle', {
               on: true,
@@ -593,13 +593,13 @@ export default class Behaviors extends machina.Fsm {
             this.transition('shooting');
           },
           idle: 'idling',
-          unshoot: function() {
+          unshoot: function () {
             this.emit('vulcanmuzzle', { on: false });
           }
         },
         shootturning: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             this.emit('vulcanmuzzle', { on: false });
             const { state } = directions;
             const turnDirection =
@@ -617,7 +617,7 @@ export default class Behaviors extends machina.Fsm {
         },
         shooting: {
           _child: aims,
-          _onEnter: function() {
+          _onEnter: function () {
             this.emit('vulcanmuzzle', {
               on: true,
               ...getvulcanMuzzleSettings()
@@ -628,29 +628,29 @@ export default class Behaviors extends machina.Fsm {
             );
             startShootingSound();
           },
-          _onExit: function() {
+          _onExit: function () {
             this.emit('vulcanmuzzle', { on: false });
           },
-          aim: function({ aim, direction }) {
+          aim: function ({ aim, direction }) {
             aims.transition(aim);
             if (direction) {
               directions.transition(direction);
             }
           },
-          changeaim: function() {
+          changeaim: function () {
             stopShootingSound();
             this.transition('aiming');
           },
-          idle: function() {
+          idle: function () {
             this.emit('vulcanmuzzle', { on: false });
             stopShootingSound();
             this.transition('idling');
           },
-          jump: function() {
+          jump: function () {
             stopShootingSound();
             this.transition('jumping');
           },
-          unshoot: function() {
+          unshoot: function () {
             this.emit('vulcanmuzzle', { on: false });
             stopShootingSound();
             this.transition('idling');
@@ -658,10 +658,10 @@ export default class Behaviors extends machina.Fsm {
         },
         walkaiming: {
           _child: directions,
-          turn: function() {
+          turn: function () {
             this.transition('walkshootturning');
           },
-          shoot: function() {
+          shoot: function () {
             const muzzleSettings = getvulcanMuzzleSettings();
             this.emit('vulcanmuzzle', {
               on: true,
@@ -673,7 +673,7 @@ export default class Behaviors extends machina.Fsm {
         },
         walkshootturning: {
           _child: directions,
-          _onEnter: function() {
+          _onEnter: function () {
             const { state } = directions;
             const turnDirection =
               state === 'right' ? 'left2right' : 'right2left';
@@ -690,7 +690,7 @@ export default class Behaviors extends machina.Fsm {
         },
         walkshooting: {
           _child: aims,
-          _onEnter: function() {
+          _onEnter: function () {
             this.emit('vulcanmuzzle', {
               on: true,
               ...getvulcanMuzzleSettings()
@@ -704,7 +704,7 @@ export default class Behaviors extends machina.Fsm {
             stopWalkingSound();
             this.emit('vulcanmuzzle', { on: false });
           },
-          aim: function({ aim, direction, velocities }) {
+          aim: function ({ aim, direction, velocities }) {
             aims.transition(aim);
             if (direction) {
               directions.transition(direction);
@@ -716,7 +716,7 @@ export default class Behaviors extends machina.Fsm {
               entity.setVelocityX(speed);
             }
           },
-          changeaim: function() {
+          changeaim: function () {
             this.transition('walkaiming');
           },
           idle: 'idling',

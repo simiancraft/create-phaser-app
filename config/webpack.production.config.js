@@ -26,12 +26,9 @@ const htmlPlugin = new HtmlWebpackPlugin({
 
 const minimizePlugin = new TerserPlugin({
   extractComments: true,
-  cache: true,
   parallel: true,
-  sourceMap: true, // Must be set to true if using source-maps in production
   terserOptions: {
     // https://github.com/webpack-contrib/terser-webpack-plugin#terseroptions
-    extractComments: 'all',
     compress: {
       drop_console: true
     }
@@ -45,32 +42,38 @@ module.exports = (env, options) => {
       path: env.ghpages ? ghpages : dist,
       filename: '[name].bundle.js',
       chunkFilename: '[name].bundle.js',
-      publicPath: env.ghpages ? `/${ghPagesAppName}/` : '/'
+      assetModuleFilename: '[contenthash][ext]',
+      publicPath: env.ghpages ? `/${ghPagesAppName}/` : '/',
+      clean: true
     },
     optimization: {
+      minimizer: [minimizePlugin],
       splitChunks: {
         chunks: 'all'
       }
     },
-    plugins: [definePlugin, htmlPlugin, minimizePlugin],
+    plugins: [definePlugin, htmlPlugin],
     module: {
       rules: [
         {
           test: /\.js$/,
           exclude: [nodeModules],
           use: {
-            loader: 'babel-loader?cacheDirectory'
+            loader: 'babel-loader',
+            options: {
+              cacheDirectory: true
+            }
           }
         },
         {
           test: /\.(png|jpg|gif|ico|svg|pvr|pkm|static|mp3|webm)$/,
           exclude: [nodeModules],
-          use: ['file-loader']
+          type: 'asset/resource'
         },
         {
           test: [/\.vert$/, /\.frag$/],
           exclude: [nodeModules],
-          use: 'raw-loader'
+          type: 'asset/source'
         },
 
         {
@@ -82,9 +85,12 @@ module.exports = (env, options) => {
             {
               loader: 'css-loader',
               options: {
-                modules: true,
+                modules: {
+                  mode: 'local',
+                  namedExport: false,
+                  exportLocalsConvention: 'dashes'
+                },
                 importLoaders: 1,
-                localsConvention: 'dashes',
                 sourceMap: true
               }
             }
@@ -92,10 +98,12 @@ module.exports = (env, options) => {
         }
       ]
     },
-    node: {
-      fs: 'empty',
-      net: 'empty',
-      tls: 'empty'
+    resolve: {
+      fallback: {
+        fs: false,
+        net: false,
+        tls: false
+      }
     }
   };
 };

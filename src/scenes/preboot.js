@@ -12,7 +12,7 @@ export default class PreBoot extends Phaser.Scene {
   preload() {
     this.loadingText = this.message('loading...');
 
-    this.load.on('complete', function() {
+    this.load.on('complete', function () {
       console.log('LOADED');
     });
   }

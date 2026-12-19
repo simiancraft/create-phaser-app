@@ -20,7 +20,7 @@ This project can be used right now as a boilerplate, even without the eventual s
 
 --
 
--   Webpack 4
+-   Webpack 5
 -   babel 7 +
 -   Es6 support
 -   Prettier Style
@@ -28,7 +28,7 @@ This project can be used right now as a boilerplate, even without the eventual s
 -   Webpack bundle analyzer
 -   Howler 2 for Audio
 -   Browsersync
--   Project Complexity analysis `yarn complexity-report`
+-   Project Complexity analysis `bun run complexity-report`
 -   Tilemap processing (extrusion and minification and more)
 -   Image processing (moving and compression with pngquant)
 -   Audio processing (Audiosprite Creation)
@@ -36,8 +36,8 @@ This project can be used right now as a boilerplate, even without the eventual s
 # Quickly Start
 
 1.  Clone the repo
-2.  `yarn install`
-3.  `yarn start`
+2.  `bun install`
+3.  `bun run start`
 
 ## Play the Demo!
 
