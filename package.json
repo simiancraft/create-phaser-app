@@ -111,6 +111,17 @@
         "webpack-dev-server": "5.2.7"
     },
     "overrides": {
-        "lodash": "$lodash"
+        "cross-spawn": "^7.0.6",
+        "flatted": "^3.4.2",
+        "http-cache-semantics": "^4.1.1",
+        "lodash": "$lodash",
+        "markdown-it": "^14.3.4",
+        "minimist": "^1.2.8",
+        "semver-regex": "^3.1.4",
+        "tmp": "^0.2.6",
+        "trim-newlines": "^3.0.1",
+        "underscore": "^1.13.8",
+        "uuid": "^11.1.1",
+        "websocket-driver": "^0.8.3"
     }
 }
