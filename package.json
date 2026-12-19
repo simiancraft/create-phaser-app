@@ -7,16 +7,16 @@
     "scripts": {
         "start": "webpack-dev-server --mode development --env.development",
         "build": "webpack --mode production --env.production",
-        "deploy": "yarn build --env.ghpages && yarn gh-pages && rm -rf ./gh-pages",
+        "deploy": "bun run build --env.ghpages && bun run gh-pages && rm -rf ./gh-pages",
         "lint": "eslint ./src/**/**.js",
         "complexity-report": "./node_modules/.bin/es6-plato -r -d ./report src",
         "get-git": "(which git)",
         "gh-pages": "gh-pages --dist gh-pages",
         "test_base": "jest src/",
-        "test": "yarn test_base",
-        "coverage": "yarn test_base --coverage",
-        "pretty": "npx eslint --fix \"src/**/*.js\"",
-        "precommit": "yarn pretty",
+        "test": "bun run test_base",
+        "coverage": "bun run test_base --coverage",
+        "pretty": "eslint --fix \"src/**/*.js\"",
+        "precommit": "bun run pretty",
         "process-levels": "node ./scripts/level-processor/index.js",
         "animation-list-from-atlas": "node ./scripts/animation-processor/sprite-atlas-to-animation-list.js",
         "behaviors-template-from-atlas": "node ./scripts/animation-processor/sprite-atlas-to-behaviors-template.js",
@@ -74,7 +74,6 @@
         "@babel/preset-env": "7.5.5",
         "@babel/preset-react": "7.0.0",
         "@babel/runtime": "7.5.5",
-        "add": "2.0.6",
         "audiosprite": "^0.7.1",
         "babel-eslint": "10.0.2",
         "babel-jest": "^24.9.0",
@@ -127,11 +126,7 @@
         "webpack-bundle-analyzer": "3.4.1",
         "webpack-cli": "3.3.7",
         "webpack-dev-server": "3.8.0",
-        "yargs": "^14.0.0",
-        "yarn": "1.22.0"
-    },
-    "resolutions": {
-        "lodash": "4.18.1"
+        "yargs": "^14.0.0"
     },
     "overrides": {
         "lodash": "$lodash"
