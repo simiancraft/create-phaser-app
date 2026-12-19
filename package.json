@@ -16,7 +16,7 @@
         "test": "bun run test_base",
         "coverage": "bun run test_base --coverage",
         "pretty": "eslint --fix \"src/**/*.js\"",
-        "prepare": "husky",
+        "prepare": "node .husky/install.mjs",
         "process-levels": "bun ./scripts/level-processor/main.js",
         "animation-list-from-atlas": "node ./scripts/animation-processor/sprite-atlas-to-animation-list.js",
         "behaviors-template-from-atlas": "node ./scripts/animation-processor/sprite-atlas-to-behaviors-template.js",
