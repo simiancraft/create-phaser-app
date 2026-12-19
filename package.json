@@ -44,10 +44,10 @@
             [
                 "@babel/plugin-proposal-decorators",
                 {
-                    "legacy": true
+                    "version": "legacy"
                 }
             ],
-            "@babel/plugin-proposal-class-properties"
+            "@babel/plugin-transform-class-properties"
         ]
     },
     "importSort": {
@@ -68,12 +68,12 @@
         "phaser-animated-tiles": "2.0.2"
     },
     "devDependencies": {
-        "@babel/core": "7.5.5",
-        "@babel/plugin-proposal-class-properties": "7.5.5",
-        "@babel/plugin-proposal-decorators": "7.4.4",
-        "@babel/preset-env": "7.5.5",
-        "@babel/preset-react": "7.0.0",
-        "@babel/runtime": "7.5.5",
+        "@babel/core": "7.29.21",
+        "@babel/plugin-proposal-decorators": "7.29.17",
+        "@babel/plugin-transform-class-properties": "7.29.17",
+        "@babel/preset-env": "7.29.20",
+        "@babel/preset-react": "7.29.17",
+        "@babel/runtime": "7.29.20",
         "audiosprite": "^0.7.1",
         "babel-eslint": "10.0.2",
         "babel-jest": "^24.9.0",
